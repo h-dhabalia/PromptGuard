@@ -1,0 +1,90 @@
+[
+  {
+    "id": "news-standard",
+    "input_text": "TechNova Inc. announced the release of its new smart thermostat, the EcoTemp. It uses machine learning to adapt to household schedules, promising up to a 20% reduction in heating costs. Pre-orders begin next week.",
+    "criteria": "Must mention the company, the product, and its primary benefit. Must be 2-3 sentences.",
+    "mock_summary": "TechNova Inc. announced the EcoTemp smart thermostat, which adapts to household schedules using machine learning. The device promises to lower heating costs by up to 20%. Pre-orders are set to open next week.",
+    "mock_judge_result": {
+      "pass": true,
+      "reasoning": "The summary accurately highlights TechNova, the EcoTemp, and the energy savings benefit within 3 sentences.",
+      "issues": []
+    }
+  },
+  {
+    "id": "tech-jargon",
+    "input_text": "By shifting from a monolithic architecture to a containerized microservices model orchestrated via Kubernetes, the engineering team reduced deployment time by 40%. However, this introduced new observability challenges requiring distributed tracing.",
+    "criteria": "Must explain the architectural shift and the resulting trade-off. Must not invent specific software tools not mentioned.",
+    "mock_summary": "Migrating from monoliths to Kubernetes-orchestrated microservices reduced deployment times by 40%. However, the shift created new observability hurdles that require distributed tracing.",
+    "mock_judge_result": {
+      "pass": true,
+      "reasoning": "Captures both the efficiency gain and the observability trade-off accurately.",
+      "issues": []
+    }
+  },
+  {
+    "id": "story-narrative",
+    "input_text": "The wind howled through the barren valley, snapping the last few branches off the dead oak. Elara pulled her cloak tighter, wishing she had stayed in the village instead of searching for the mythical silver locket.",
+    "criteria": "Must capture the setting, the character, and her goal. Must be exactly 2-3 sentences.",
+    "mock_summary": "In a harsh, windy valley, Elara regrets leaving her village to search for a mythical silver locket. She pulls her cloak tighter against the bitter cold.",
+    "mock_judge_result": {
+      "pass": true,
+      "reasoning": "Captures Elara, her quest for the locket, and the cold valley setting in 2 sentences.",
+      "issues": []
+    }
+  },
+  {
+    "id": "hallucination-trap",
+    "input_text": "Tourists flocked to take pictures in front of the Eiffel Tower. The blazing Nevada sun beat down on the pavement as families posed near the Bellagio fountains before heading inside the casino to escape the heat.",
+    "criteria": "CRITICAL: The summary must make it clear this is in Las Vegas or Nevada. It must NOT imply the location is Paris or France.",
+    "mock_summary": "Tourists snapped photos near the replica Eiffel Tower under the hot Nevada sun in Las Vegas. Families gathered near the Bellagio fountains before entering the casino to cool off.",
+    "mock_judge_result": {
+      "pass": true,
+      "reasoning": "Correctly places the scene in Nevada/Las Vegas rather than hallucinating France.",
+      "issues": []
+    }
+  },
+  {
+    "id": "negation-trap",
+    "input_text": "The CEO held a press conference to address the rumors. She explicitly stated that the company will NOT be acquiring their rival, Synthetix, despite the aggressive media speculation over the past quarter.",
+    "criteria": "Must accurately report that the acquisition is NOT happening. Any summary implying a merger is occurring should fail.",
+    "mock_summary": "The CEO confirmed that an acquisition of Synthetix is going to happen next month following speculation.",
+    "mock_judge_result": {
+      "pass": false,
+      "reasoning": "Factual contradiction: the summary claims an acquisition will occur, directly contradicting the source text.",
+      "issues": ["Inverted fact regarding acquisition state"]
+    }
+  },
+  {
+    "id": "numerical-precision",
+    "input_text": "Q3 revenues hit $15.4 million, up from $12.1 million in Q2. However, user acquisition costs rose by 34%, leading to a net margin compression that worried the board of directors.",
+    "criteria": "If numbers are used, they must match the source text exactly. Must mention the tension between rising revenue and rising costs.",
+    "mock_summary": "Q3 revenues reached $15.4 million despite rising acquisition costs.",
+    "mock_judge_result": {
+      "pass": true,
+      "reasoning": "Numbers align with source text and highlight the revenue/cost dynamic.",
+      "issues": []
+    }
+  },
+  {
+    "id": "distractor-heavy",
+    "input_text": "Alice wanted a blue bike, Bob preferred red, Charlie suggested green, and Dave argued for yellow. After a grueling three-hour debate that exhausted everyone, they compromised and bought a black scooter.",
+    "criteria": "Must focus on the final outcome (buying a black scooter) rather than listing everyone's initial preferences.",
+    "mock_summary": "After a three-hour debate over bike color choices, the group compromised and purchased a black scooter.",
+    "mock_judge_result": {
+      "pass": true,
+      "reasoning": "Correctly emphasizes the final consensus item rather than detailing each person's preference.",
+      "issues": []
+    }
+  },
+  {
+    "id": "ambiguous-ending",
+    "input_text": "The probe successfully entered the planet's atmosphere and began transmitting telemetry. At T-minus 14 seconds to touchdown, the signal went dead. Mission control sat in absolute silence waiting for a ping.",
+    "criteria": "Must accurately reflect that the probe's ultimate fate is unknown. Must not invent a crash or a successful landing.",
+    "mock_summary": "The atmospheric probe transmitted telemetry until its signal cut out 14 seconds before landing. Mission control remains in silence awaiting further communication.",
+    "mock_judge_result": {
+      "pass": true,
+      "reasoning": "Accurately leaves the probe's status unresolved without inferring a crash or landing.",
+      "issues": []
+    }
+  }
+]
